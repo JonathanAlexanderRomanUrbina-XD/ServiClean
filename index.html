@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiClean | Sistema de Gestión Interna</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: white;
+            color: #1e3c72;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+            margin: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            background: #f0f0f0;
+        }
+
+        .features {
+            background: white;
+            padding: 80px 20px;
+            border-radius: 30px 30px 0 0;
+            margin-top: 60px;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        .features-intro {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 35px 25px;
+            border-radius: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #1e3c72;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(30, 60, 114, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #1e3c72;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .tech-section {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+
+        .tech-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #1e3c72;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tech-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: scale(1.05);
+        }
+
+        .tech-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tech-card h4 {
+            color: #1e3c72;
+            font-size: 1.2rem;
+        }
+
+        .structure-section {
+            background: white;
+            padding: 60px 20px;
+        }
+
+        .structure-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #1e3c72;
+        }
+
+        .structure-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 5px solid #1e3c72;
+        }
+
+        .structure-item {
+            margin-bottom: 25px;
+        }
+
+        .structure-item h3 {
+            color: #1e3c72;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .structure-item p {
+            color: #555;
+            margin-left: 35px;
+            line-height: 1.6;
+        }
+
+        .use-cases {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .use-cases h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto 40px;
+        }
+
+        .use-case-item {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .use-case-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .use-case-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .use-case-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-section {
+            background: #1a2332;
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        footer {
+            background: #0d1117;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-content {
+            margin-bottom: 20px;
+        }
+
+        .footer-content p {
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .features h2, .use-cases h2, .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .feature-grid, .tech-grid, .use-cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .structure-content {
+                padding: 25px;
+            }
+
+            .download-btn {
+                padding: 15px 35px;
+                font-size: 1rem;
+                display: block;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">ServiClean</div>
+            <div class="tagline">Sistema de Gestión Interna Profesional</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Control total de tu operación interna</h1>
+            <p>ServiClean es un sistema de gestión desarrollado con Spring Boot que permite administrar usuarios, roles, equipos, tareas y reportes de forma eficiente y organizada.</p>
+            
+            <!-- 👇 BOTÓN 1: COLOCA TU LINK DE DESCARGA AQUÍ 👇 -->
+            <a href="https://www.mediafire.com/file/28for12u8bq7kx0/ServiClean_G07.zip/file" class="download-btn">📥 Descargar Proyecto</a>
+            
+            <!-- 👇 BOTÓN 2: COLOCA TU LINK DE DESCARGA COMPLETA AQUÍ 👇 -->
+            <a href="https://www.mediafire.com/file/28for12u8bq7kx0/ServiClean_G07.zip/file" class="download-btn">📦 Descargar Proyecto Completo</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>⭐ Funcionalidades Principales</h2>
+            <p class="features-intro">ServiClean ofrece un conjunto completo de herramientas administrativas para gestionar todas las operaciones de tu organización</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Gestión de Usuarios</h3>
+                    <p>Registra, edita y administra usuarios del sistema. Cada usuario puede tener uno o varios roles asignados para un control de acceso detallado.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔑</div>
+                    <h3>Gestión de Roles</h3>
+                    <p>Define distintos tipos de roles (administrador, técnico, usuario estándar) y controla los permisos y accesos a cada módulo del sistema.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <h3>Gestión de Equipos</h3>
+                    <p>Registra equipos que requieren mantenimiento, llevando control sobre su estado, ubicación y detalles relevantes para su seguimiento.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Gestión de Tareas</h3>
+                    <p>Crea y administra tareas asignadas a equipos o usuarios, facilitando el control de procesos de mantenimiento y actividades internas.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📜</div>
+                    <h3>Historial de Tareas</h3>
+                    <p>Consulta los registros históricos de todas las tareas realizadas, incluyendo fechas, responsables y estado final de cada actividad.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Gestión de Reportes</h3>
+                    <p>Genera reportes asociados a tareas, usuarios o equipos. Visualiza información útil para análisis, toma de decisiones o auditoría.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Auditoría del Sistema</h3>
+                    <p>Registra automáticamente acciones importantes del sistema para permitir seguimiento, verificación y seguridad en las operaciones realizadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-section">
+        <div class="container">
+            <h2>🚀 Tecnologías Utilizadas</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="icon">☕</div>
+                    <h4>Java 17+</h4>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">🍃</div>
+                    <h4>Spring Boot 3</h4>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">🔧</div>
+                    <h4>Maven</h4>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">💾</div>
+                    <h4>JPA / Hibernate</h4>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">🔒</div>
+                    <h4>Spring Security</h4>
+                </div>
+                <div class="tech-card">
+                    <div class="icon">🗄️</div>
+                    <h4>SQL Server</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="structure-section">
+        <div class="container">
+            <h2>📁 Estructura del Proyecto</h2>
+            <div class="structure-content">
+                <div class="structure-item">
+                    <h3>📂 src/main/java</h3>
+                    <p>Contiene el código fuente organizado en paquetes: controller (controladores REST), model (entidades JPA), repository (acceso a datos), service e impl (lógica de negocio), security (configuración de seguridad) y application (clase principal).</p>
+                </div>
+
+                <div class="structure-item">
+                    <h3>📄 pom.xml</h3>
+                    <p>Define todas las dependencias del proyecto incluyendo Spring Boot, Spring Security, JPA, SQL Server y otras librerías necesarias.</p>
+                </div>
+
+                <div class="structure-item">
+                    <h3>💾 ServiCleandb.sql</h3>
+                    <p>Script completo para crear la base de datos con todas sus tablas y relaciones: Usuarios, Roles, Equipos, Tareas, Historial_Tareas, Reportes y Auditoría.</p>
+                </div>
+
+                <div class="structure-item">
+                    <h3>⚙️ mvnw / mvnw.cmd</h3>
+                    <p>Permite ejecutar Maven sin necesidad de instalación externa, facilitando la compilación y ejecución del proyecto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="use-cases">
+        <div class="container">
+            <h2>💼 ¿Para qué sirve ServiClean?</h2>
+            <div class="use-cases-grid">
+                <div class="use-case-item">
+                    <div class="icon">🔧</div>
+                    <h4>Control de Mantenimiento</h4>
+                    <p>Gestiona procesos internos de mantenimiento de forma organizada</p>
+                </div>
+
+                <div class="use-case-item">
+                    <div class="icon">📝</div>
+                    <h4>Registro de Tareas</h4>
+                    <p>Documenta tareas y mantén su historial completo</p>
+                </div>
+
+                <div class="use-case-item">
+                    <div class="icon">👨‍💼</div>
+                    <h4>Gestión de Personal</h4>
+                    <p>Administra usuarios, roles y permisos eficientemente</p>
+                </div>
+
+                <div class="use-case-item">
+                    <div class="icon">📈</div>
+                    <h4>Reportes y Auditoría</h4>
+                    <p>Genera reportes útiles para análisis y auditorías</p>
+                </div>
+
+                <div class="use-case-item">
+                    <div class="icon">🎓</div>
+                    <h4>Práctica Profesional</h4>
+                    <p>Demuestra conocimientos en Java, Spring Boot y SQL</p>
+                </div>
+
+                <div class="use-case-item">
+                    <div class="icon">🏢</div>
+                    <h4>Gestión Empresarial</h4>
+                    <p>Mantén información detallada sobre equipos y operaciones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>📦 Contenido del Proyecto</h2>
+            <p>El archivo incluye toda la estructura del proyecto ServiClean con código fuente, configuraciones, dependencias y el script SQL completo para crear la base de datos ServiCleandb.</p>
+            
+            <!-- 👇 BOTÓN 3: COLOCA TU LINK DE DESCARGA AQUÍ 👇 -->
+            <a href="https://www.mediafire.com/file/28for12u8bq7kx0/ServiClean_G07.zip/file" class="download-btn">📥 Descargar Proyecto</a>
+            
+            <!-- 👇 BOTÓN 4: COLOCA TU LINK DE DESCARGA COMPLETA AQUÍ 👇 -->
+            <a href="https://www.mediafire.com/file/28for12u8bq7kx0/ServiClean_G07.zip/file" class="download-btn">📦 Descargar Proyecto Completo</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p><strong>ServiClean</strong> - Sistema de Gestión Interna</p>
+                <p>Desarrollado con Spring Boot, Maven y SQL Server</p>
+                <p>Proyecto completo listo para ejecutarse y ampliarse</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ServiClean. Sistema de gestión profesional con arquitectura empresarial.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
